@@ -12,7 +12,7 @@ def get_usuarios():
         port="5432"
     )
     cur = conn.cursor()
-    cur.execute("SELECT nombre, correo FROM usuarios")
+    cur.execute("SELECT id, nombre, correo FROM usuarios")
     usuarios = cur.fetchall()
     cur.close()
     conn.close()
@@ -25,6 +25,7 @@ def index():
 
 @app.route('/agregar', methods=['POST'])
 def agregar_usuario():
+    id = request.form['id']
     nombre = request.form['nombre']
     correo = request.form['correo']
     
@@ -37,7 +38,7 @@ def agregar_usuario():
     )
     
     cur = conn.cursor()
-    cur.execute("INSERT INTO usuarios (nombre, correo) VALUES (%s, %s)", (nombre, correo))
+    cur.execute("INSERT INTO usuarios (id, nombre, correo) VALUES (%s, %s)", (nombre, correo))
     conn.commit()
     cur.close()
     conn.close()

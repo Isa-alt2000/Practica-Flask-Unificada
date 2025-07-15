@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Inicio</title>
 
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
 </head>
 <body>
     <header>
         <div class="header-container">
             <div class="logos">
-                <img src="resources/gob_logo.png" alt="Logo CDMX"/>
+                <img src="{{ url_for('static', filename='resources/gob_logo.png') }}" alt="Logo CDMX"/>
                 <div class="texto-ADIP">
                     <h1>ADIP</h1>
                     <h5>AGENCIA DIGITAL DE</br> INNOVACIÓN PÚBLICA</h5>
@@ -30,8 +30,9 @@
         </div>
         <div class="main-container">
             <h1>Lista de usuarios registrados</h1>
-            {% for nombre, correo in usuarios %}
+            {% for id, nombre, correo in usuarios %}
             <div class="usuario">
+                <strong>ID:</strong> {{ id }}<br>                
                 <strong>Nombre:</strong> {{ nombre }}<br>
                 <strong>Correo:</strong> {{ correo }}
             </div>
