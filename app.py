@@ -25,7 +25,6 @@ def index():
 
 @app.route('/agregar', methods=['POST'])
 def agregar_usuario():
-    id = request.form['id']
     nombre = request.form['nombre']
     correo = request.form['correo']
     
@@ -38,7 +37,7 @@ def agregar_usuario():
     )
     
     cur = conn.cursor()
-    cur.execute("INSERT INTO usuarios (id, nombre, correo) VALUES (%s, %s)", (nombre, correo))
+    cur.execute("INSERT INTO usuarios (nombre, correo) VALUES (%s, %s)", (nombre, correo))
     conn.commit()
     cur.close()
     conn.close()
